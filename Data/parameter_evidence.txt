@@ -1,0 +1,16 @@
+# Sampling ranges for SEIR_base_model(), one row per sampled quantity (tab-separated).
+# scale: log = uniform on log10, linear = uniform. Derived rows are mapped to model arguments in the sampling code.
+# Day 1 of the model is 2020-02-17 (first data day); t_b (2020-03-16) is fixed.
+
+name	lower	upper	scale	model_argument	source	note
+p_symp	0.001	0.9	log	p_symp	Report main analysis 0.001, 0.005, 0.01 and sensitivity analysis 0.05, 0.5, 0.9 (comments in the original script, section Analysis)	Fraction of infections that are reported
+p_lower_inf	0.1	1	linear	p_lower_inf	Report main analysis 1, 0.55, 0.11 and sensitivity analysis 1, 0.5, 0.1 (comments in the original script)	Relative infectivity of non-reported cases
+incubation_days	4.5	6.7	linear	eta = 1/incubation_days	Lauer et al. 2020, Ann Intern Med, doi:10.7326/M20-0504: median 5.1 days (95% CI 4.5 to 5.8), the report's value. McAloon et al. 2020, BMJ Open, doi:10.1136/bmjopen-2020-039652: mean 5.8 days (95% CI 5.0 to 6.7)	Lower = lower CI of the median, upper = upper CI of the mean
+infectious_days	3	10	linear	gammaD = 1/infectious_days	Byrne et al. 2020, BMJ Open, doi:10.1136/bmjopen-2020-039856, Table 4: modelling priors 3 to 6 days (Lourenco et al.), 5 and 7 days (Davies et al.), 6 to 6.5 days (Tuite et al.); tracing estimate 9.3 days (95% CI 7.8 to 10, He et al.)	Report uses 5 days
+R0_start	1.4	8.5	linear	theta = R0_start * gammaD / ((p_symp + (1 - p_symp) * p_lower_inf) * beta_shape(day 1))	Liu et al. 2020, J Travel Med, doi:10.1093/jtm/taaa021: 12 early R0 estimates ranged from 1.4 to 6.49. The report's own estimates imply R0 on day 1 of 8.2, 7.7 and 6.4 (Results/Tables/Res_para_*.xlsx in the upstream repository)	Upper bound 8.5 covers the report's highest value (8.2). theta is sampled through R0 because theta alone has no direct evidence
+delta	0.05	0.6	linear	delta	Range of the original optimiser's starting guesses (Guesses() in the original script). Report estimates 0.148, 0.159, 0.182	beta after the change is delta * theta; delta > 0 keeps beta(t) positive
+epsilon	-0.6	0	linear	epsilon	Range of the original optimiser's starting guesses. Report estimates -0.191, -0.185, -0.157	Speed of the change in beta around t_b
+I_symp_init	1	8	log	I_symp_init	Data/Data_2020-04-14.txt: 1 reported case on day 1 (the report's start); 8 reported cases in the first 10 days (the longest infectious period above)	Reported infectious on day 1
+I_asymp_share	0	1	linear	I_asymp_init = I_asymp_share * I_symp_init * (1 - p_symp) / p_symp	The original script has two starts: I_asymp = 0 (used) and I_asymp = I_symp * (1 - p_symp) / p_symp (commented out). The share moves between them	Non-reported infectious on day 1
+E_share	0	1	linear	E_init = E_share * (I_symp_init + I_asymp_init) * gammaD / eta	Original start E = 0. Upper bound: at constant incidence the number in E relative to I equals the ratio of the durations, (1/eta) / (1/gammaD)	Exposed on day 1
+R_share	0	1	linear	R_init = R_share * (I_symp_init + I_asymp_init)	Original start R = 0. Assumption: in the early phase, at most as many recovered as currently infectious	Recovered on day 1; no direct evidence
