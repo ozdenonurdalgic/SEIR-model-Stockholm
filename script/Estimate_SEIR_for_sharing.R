@@ -42,63 +42,12 @@ project.path 	     <- ""
 
 
 data.path 		     <- paste(project.path, "Data", sep="")
-script.path 	     <- paste(project.path, "Script", sep="")
-table.path         <- paste(project.path, "Results/Tables", sep="")
-figure.path        <- paste(project.path, "Results/Figures", sep="")
 
 
 #---------------------------------------------------------------------------------------------------
 # LIBRARIES
 #---------------------------------------------------------------------------------------------------
-library(reshape2)
-library(openxlsx)     # to write tables in excel
-library(RColorBrewer)
-require(rootSolve)    # to load function multiroot that finds roots to system of equations
 require(deSolve)
-
-
-#---------------------------------------------------------------------------------------------------
-# Basic functions and set.up
-#---------------------------------------------------------------------------------------------------
-
-Blues <- brewer.pal(n = 9, name = "Blues")
-
-roundUp <- function(x, level = c(1,2,4,5,6,8,10)) {
-  if(length(x) != 1) stop("'x' must be of length 1")
-  10^floor(log10(x)) * level[[which(x <= 10^floor(log10(x)) * level)[[1]]]]
-}
-
-
-
-## From a sample x, calculate a credibility interval with wanted level. 
-CRI <- function(x, level = 0.95){
-  n <- length(x)
-  L = (1 - level) / 2
-  U = 1 - (1 - level) / 2
-  x <- sort(x)
-  resL <- x[n * L] 
-  resU <- x[n * U]
-  #names(resL) <- paste((L * 100), "%") 
-  #names(resU) <- paste((U * 100), "%")
-  
-  return(c(resL,resU))
-  
-}
-
-CRI_90_low <- function(x){
-  return(CRI(x, level = 0.9)[1])
-}
-CRI_90_up <- function(x){
-  return(CRI(x, level = 0.9)[2])
-}
-
-CRI_95_low <- function(x){
-  return(CRI(x, level = 0.95)[1])
-}
-CRI_95_up <- function(x){
-  return(CRI(x, level = 0.95)[2])
-}
-
 
 
 #---------------------------------------------------------------------------------------------------
