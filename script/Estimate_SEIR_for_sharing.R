@@ -17,12 +17,11 @@ heading <- "
 # Updated:      2020-04-20
 # R version:    3.5.2
 #
-# What the script does: It estimates the parameters of the infectivity described in the report 
-#                       'Skattning av peakdagen och antal infekterade i covid-19-utbrottet i Stockholms län'.
-#                       With these we are able to estimate the number of infectious individuals at different time points, 
-#                       the cumulative number of infected, and the estimated effective basic reproduction number. 
-#                       If you want to reproduce the results obtained, or change anything, first write the  
-#                       directory where the project folder is saved on your own computer in poject.path below.
+# What the script does: The base SEIR model of the report 
+#                       'Skattning av peakdagen och antal infekterade i covid-19-utbrottet i Stockholms län',
+#                       without the estimation. SEIR_base_model() takes all model parameters and initial values
+#                       and returns the ODE output (S, E, I_symp, I_asymp, R per day), for use in an emulator.
+#                       First write the directory where the project folder is saved in project.path below.
 #                       
 #                       
 #                       
@@ -84,6 +83,9 @@ Region_population <- rbind(Region_population,df_riket)
 ## p_lower_inf := how much lower infectivity non-reported cases have. Denoted q_o in report.
 ## t_b := 16 march 2020
 ## eta := rate of leaving incubation period. Denoted rho in report.
+## gammaD := rate of recovery.
+## delta, epsilon, theta := infectivity curve beta(t), estimated in the report, sampled here.
+## E_init, I_symp_init, I_asymp_init, R_init := initial values at the first time point (default 17th February).
 
 
 
