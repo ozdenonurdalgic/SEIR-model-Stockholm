@@ -152,3 +152,10 @@ SEIR_base_model <- function(p_symp = 0.5, p_lower_inf = 0.5, gammaD = gammaD_val
 }
 
 
+#---------------------------------------------------------------------------------------------------
+# Example run
+#---------------------------------------------------------------------------------------------------
+
+## Main analysis of the report (p_symp 0.01, p_lower_inf 1) with its estimated infectivity parameters
+out <- SEIR_base_model(p_symp = 0.01, p_lower_inf = 1, delta = 0.148, epsilon = -0.191, theta = 1.645)
+head(out)
