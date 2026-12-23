@@ -100,10 +100,10 @@ Estimate_function_Stockholm_only_local <- function(p_symp = 0.5, p_lower_inf = 0
   Datum     <- as.Date(Stockholm_Data_10_april$Datum)
   Day       <- as.numeric(Datum) - as.numeric(as.Date("2019-12-31"))
   
+  t_b <- as.numeric(as.Date("2020-03-16")) - as.numeric(as.Date("2019-12-31")) # dagen för jobba hemma
+  
   ## The time-dependent infectivity rate 
   beta_decrease <- function(t,  delta, epsilon, theta){
-    
-    t_b <- as.numeric(as.Date("2020-03-16")) - as.numeric(as.Date("2019-12-31")) # dagen för jobba hemma
     
     res <- ((1-delta)/(1+exp(epsilon*(-(t-t_b)))) + delta)* theta 
     
