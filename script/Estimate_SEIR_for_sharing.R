@@ -90,7 +90,8 @@ Region_population <- rbind(Region_population,df_riket)
 eta_value    <- 1/5.1
 gammaD_value <- 1/5
 
-Estimate_function_Stockholm_only_local <- function(p_symp = 0.5, p_lower_inf = 0.5, gammaD = gammaD_value, eta = eta_value ){
+Estimate_function_Stockholm_only_local <- function(p_symp = 0.5, p_lower_inf = 0.5, gammaD = gammaD_value, eta = eta_value,
+                                                   E_init = 0, I_symp_init = Stockholm_Data_10_april$Incidens[1], I_asymp_init = 0, R_init = 0){
  
   ## Population size Stockholm
   N <- Region_population[Region_population$ARegion == "Stockholm",2]
@@ -133,10 +134,9 @@ Estimate_function_Stockholm_only_local <- function(p_symp = 0.5, p_lower_inf = 0
     )
   }
   
-  ## assumption on initial number of infected. 
-  ## In our main analysis we start with 1 infectious individual at t_0 = 17th Ferbruary 
-  # init <- c(S = N - Incidence[1]*(1 + (1-p_symp)/p_symp), E = 0, I_symp = Incidence[1], I_asymp = Incidence[1]*(1-p_symp)/p_symp , R = 0)
-  init <- c(S = N-Incidence[1],E = 0, I_symp = Incidence[1], I_asymp = 0 , R = 0)
+  ## Initial values are arguments. The defaults are the main analysis: 
+  ## 1 infectious individual at t_0 = 17th Ferbruary, everyone else susceptible
+  init <- c(S = N - E_init - I_symp_init - I_asymp_init - R_init, E = E_init, I_symp = I_symp_init, I_asymp = I_asymp_init, R = R_init)
   
   model <- seir.model.asymptomatics
   
