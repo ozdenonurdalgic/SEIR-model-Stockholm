@@ -151,11 +151,6 @@ Estimate_function_Stockholm_only_local <- function(p_symp = 0.5, p_lower_inf = 0
   Datum     <- as.Date(Stockholm_Data_10_april$Datum)
   Day       <- as.numeric(Datum) - as.numeric(as.Date("2019-12-31"))
   
-  dayatmonth <- c(1,31,29,31,30,31,30,31,31,30,31,30,31)
-  dayatyear <- cumsum(dayatmonth)
-  Namedate <- as.Date(dayatyear, origin = "2019-12-31")
-  
-    
   ## The time-dependent infectivity rate 
   beta_decrease <- function(t,  delta, epsilon, theta){
     
@@ -168,13 +163,6 @@ Estimate_function_Stockholm_only_local <- function(p_symp = 0.5, p_lower_inf = 0
   
   beta.peak.free <- beta_decrease
   
-  ## The time-dependent basic reproductive number
-  Basic_repr<- function(t,delta,epsilon,theta,gamma){ 
-    res <- p_symp * beta.peak.free(t, delta, epsilon, theta) / gamma + (1 - p_symp) * p_lower_inf * beta.peak.free(t, delta, epsilon, theta) / gamma
-    return(res)
-  
-  }
- 
   ## The SEIR model. 
   ## Note that the rate of going from latency to infectious is denoted eta here, rho in the report
   seir.model.asymptomatics <- function(time, state, parameters) {
@@ -203,7 +191,7 @@ Estimate_function_Stockholm_only_local <- function(p_symp = 0.5, p_lower_inf = 0
   
   model <- seir.model.asymptomatics
   
-  return(list(Observed_incidence = Incidence, Population_size = N, Day = Day, dayatyear = dayatyear, Namedate = Namedate, Infectivity = beta.peak.free, Basic_reproduction = Basic_repr, Initial_values = init, SEIR_model = model))
+  return(list(Population_size = N, Day = Day, Infectivity = beta.peak.free, Initial_values = init, SEIR_model = model))
 }
 
 
