@@ -90,10 +90,10 @@ Region_population <- rbind(Region_population,df_riket)
 eta_value    <- 1/5.1
 gammaD_value <- 1/5
 
-Estimate_function_Stockholm_only_local <- function(p_symp = 0.5, p_lower_inf = 0.5, gammaD = gammaD_value, eta = eta_value,
-                                                   delta, epsilon, theta,
-                                                   E_init = 0, I_symp_init = Stockholm_Data_10_april$Incidens[1], I_asymp_init = 0, R_init = 0,
-                                                   times = NULL){
+SEIR_base_model <- function(p_symp = 0.5, p_lower_inf = 0.5, gammaD = gammaD_value, eta = eta_value,
+                            delta, epsilon, theta,
+                            E_init = 0, I_symp_init = Stockholm_Data_10_april$Incidens[1], I_asymp_init = 0, R_init = 0,
+                            times = NULL){
  
   ## Population size Stockholm
   N <- Region_population[Region_population$ARegion == "Stockholm",2]
