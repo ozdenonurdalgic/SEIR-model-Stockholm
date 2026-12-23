@@ -91,13 +91,14 @@ eta_value    <- 1/5.1
 gammaD_value <- 1/5
 
 Estimate_function_Stockholm_only_local <- function(p_symp = 0.5, p_lower_inf = 0.5, gammaD = gammaD_value, eta = eta_value,
-                                                   E_init = 0, I_symp_init = Stockholm_Data_10_april$Incidens[1], I_asymp_init = 0, R_init = 0){
+                                                   delta, epsilon, theta,
+                                                   E_init = 0, I_symp_init = Stockholm_Data_10_april$Incidens[1], I_asymp_init = 0, R_init = 0,
+                                                   times = NULL){
  
   ## Population size Stockholm
   N <- Region_population[Region_population$ARegion == "Stockholm",2]
   
-  ## Daily incidence reported cases and their dates
-  Incidence <- Stockholm_Data_10_april$Incidens
+  ## Dates of the reported cases
   Datum     <- as.Date(Stockholm_Data_10_april$Datum)
   Day       <- as.numeric(Datum) - as.numeric(as.Date("2019-12-31"))
   
@@ -140,7 +141,12 @@ Estimate_function_Stockholm_only_local <- function(p_symp = 0.5, p_lower_inf = 0
   
   model <- seir.model.asymptomatics
   
-  return(list(Population_size = N, Day = Day, Infectivity = beta.peak.free, Initial_values = init, SEIR_model = model))
+  ## Days to solve for. The default is the original analysis: first data day to 25 days after the last
+  if(is.null(times)) times <- Day[1]:(Day[length(Day)]+14+11)
+  
+  out <- ode(y = init, times = times, func = model, parms = c(delta = delta, epsilon = epsilon, theta = theta))
+  
+  return(data.frame(out))
 }
 
 
